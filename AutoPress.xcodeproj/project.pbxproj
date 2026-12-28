@@ -19,6 +19,9 @@
 		01DA2DC3236FCD6374D1FF76 /* ApplicationScanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B08A19C1CF28CED833F9954 /* ApplicationScanner.swift */; };
 		4A192B0472839F510E3AAC23 /* ButtonLabelLister.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADA5A55F4469D69AE3C8FCBA /* ButtonLabelLister.swift */; };
 		1C35D84DD8FE0DF45050514F /* ButtonWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DACBDC8B5F8ADA87B7A3F47 /* ButtonWatcher.swift */; };
+		A17C3E5D90B24F6881D2C402 /* ChromiumDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17C3E5D90B24F6881D2C401 /* ChromiumDetector.swift */; };
+		A17C3E5D90B24F6881D2C403 /* ChromiumDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17C3E5D90B24F6881D2C401 /* ChromiumDetector.swift */; };
+		A17C3E5D90B24F6881D2C405 /* ChromiumDetectorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17C3E5D90B24F6881D2C404 /* ChromiumDetectorTests.swift */; };
 		303D74DB7DA273FCB5B43FCC /* LoginItemManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACA21ED8FFE4146E1421BEBF /* LoginItemManager.swift */; };
 		6EF5FE70F6B3B809C29C8AEC /* WatchRuleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C877166618B9EBAA3D9BF55A /* WatchRuleStore.swift */; };
 		0CC410A2AD1D2F0364A15CEE /* WatchRuleStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C877166618B9EBAA3D9BF55A /* WatchRuleStore.swift */; };
@@ -70,6 +73,8 @@
 		8B08A19C1CF28CED833F9954 /* ApplicationScanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationScanner.swift; sourceTree = "<group>"; };
 		ADA5A55F4469D69AE3C8FCBA /* ButtonLabelLister.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonLabelLister.swift; sourceTree = "<group>"; };
 		8DACBDC8B5F8ADA87B7A3F47 /* ButtonWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonWatcher.swift; sourceTree = "<group>"; };
+		A17C3E5D90B24F6881D2C401 /* ChromiumDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromiumDetector.swift; sourceTree = "<group>"; };
+		A17C3E5D90B24F6881D2C404 /* ChromiumDetectorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromiumDetectorTests.swift; sourceTree = "<group>"; };
 		ACA21ED8FFE4146E1421BEBF /* LoginItemManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginItemManager.swift; sourceTree = "<group>"; };
 		C877166618B9EBAA3D9BF55A /* WatchRuleStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRuleStore.swift; sourceTree = "<group>"; };
 		68804CD22EE4CCD255A45DAA /* ApplicationIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationIconView.swift; sourceTree = "<group>"; };
@@ -140,6 +145,7 @@
 				8B08A19C1CF28CED833F9954 /* ApplicationScanner.swift */,
 				ADA5A55F4469D69AE3C8FCBA /* ButtonLabelLister.swift */,
 				8DACBDC8B5F8ADA87B7A3F47 /* ButtonWatcher.swift */,
+				A17C3E5D90B24F6881D2C401 /* ChromiumDetector.swift */,
 				ACA21ED8FFE4146E1421BEBF /* LoginItemManager.swift */,
 				C877166618B9EBAA3D9BF55A /* WatchRuleStore.swift */,
 			);
@@ -242,6 +248,7 @@
 			children = (
 				C5B474C5DCD7543BB4EDE2B0 /* KeywordMatcherTests.swift */,
 				F00298E6C954F5FA290740DC /* PressDeciderTests.swift */,
+				A17C3E5D90B24F6881D2C404 /* ChromiumDetectorTests.swift */,
 				7289C81D7C23DD608F04630A /* WatchRuleStoreTests.swift */,
 			);
 			path = AutoPressTests;
@@ -372,6 +379,7 @@
 				01DA2DC3236FCD6374D1FF76 /* ApplicationScanner.swift in Sources */,
 				4A192B0472839F510E3AAC23 /* ButtonLabelLister.swift in Sources */,
 				1C35D84DD8FE0DF45050514F /* ButtonWatcher.swift in Sources */,
+				A17C3E5D90B24F6881D2C402 /* ChromiumDetector.swift in Sources */,
 				303D74DB7DA273FCB5B43FCC /* LoginItemManager.swift in Sources */,
 				6EF5FE70F6B3B809C29C8AEC /* WatchRuleStore.swift in Sources */,
 				C1DED140D080BC7BAB1BDE99 /* ApplicationIconView.swift in Sources */,
@@ -406,6 +414,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				0CC410A2AD1D2F0364A15CEE /* WatchRuleStore.swift in Sources */,
+				A17C3E5D90B24F6881D2C403 /* ChromiumDetector.swift in Sources */,
+				A17C3E5D90B24F6881D2C405 /* ChromiumDetectorTests.swift in Sources */,
 				A9CC433C01BE447C862F834F /* KeywordMatcher.swift in Sources */,
 				4A3FA66E2A18356CC312593F /* FoundButton.swift in Sources */,
 				824ACA356926682127FAA602 /* PressMode.swift in Sources */,
@@ -427,7 +437,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEVELOPMENT_TEAM = H5L839368Y;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -448,7 +458,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 5;
+				CURRENT_PROJECT_VERSION = 6;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = H5L839368Y;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;

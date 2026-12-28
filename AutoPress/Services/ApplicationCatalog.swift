@@ -2,6 +2,8 @@ import AppKit
 
 struct ApplicationCatalog {
 
+    private let chromiumDetector = ChromiumDetector()
+
     func runningApplications() -> [WatchedApplication] {
         let applications = NSWorkspace.shared.runningApplications
             .filter { $0.activationPolicy == .regular }
@@ -38,5 +40,15 @@ struct ApplicationCatalog {
             .runningApplications(withBundleIdentifier: application.bundleIdentifier)
             .filter { !$0.isTerminated }
             .map(\.processIdentifier)
+    }
+
+    func isChromiumApplication(_ processIdentifier: pid_t) -> Bool {
+        guard let bundleURL = NSRunningApplication(
+            processIdentifier: processIdentifier
+        )?.bundleURL else {
+            return false
+        }
+
+        return chromiumDetector.isChromiumApplication(at: bundleURL)
     }
 }

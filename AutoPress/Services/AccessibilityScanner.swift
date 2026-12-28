@@ -28,18 +28,38 @@ struct AccessibilityScanner {
         kAXDisclosureTriangleRole, "AXLink"
     ]
 
+    private static let pageRole = "AXWebArea"
+
     private static let attributeNames = [
         kAXRoleAttribute, kAXTitleAttribute, kAXDescriptionAttribute, kAXHelpAttribute,
         kAXIdentifierAttribute, kAXValueAttribute, kAXEnabledAttribute, kAXChildrenAttribute
     ]
 
-    /// Electron apps build their accessibility tree only after this is set.
-    func enableElectronAccessibility(processIdentifier: pid_t) {
-        AXUIElementSetAttributeValue(
-            applicationElement(processIdentifier),
+    /// Chromium apps expose their page only after being asked. Electron has its own switch for
+    /// that. Other Chromium apps have only the one that screen readers use, which can have side
+    /// effects, so it is the fallback. Returns false when the app did not answer.
+    func enablePageAccessibility(processIdentifier: pid_t) -> Bool {
+        let application = applicationElement(processIdentifier)
+        let electronError = AXUIElementSetAttributeValue(
+            application,
             "AXManualAccessibility" as CFString,
             kCFBooleanTrue
         )
+
+        guard electronError != .success else {
+            return true
+        }
+
+        guard electronError != .cannotComplete else {
+            return false
+        }
+
+        let screenReaderError = AXUIElementSetAttributeValue(
+            application,
+            "AXEnhancedUserInterface" as CFString,
+            kCFBooleanTrue
+        )
+        return screenReaderError != .cannotComplete
     }
 
     func scan(processIdentifier: pid_t) -> ButtonScan {
@@ -58,12 +78,13 @@ struct AccessibilityScanner {
 
         let deadline = Date().addingTimeInterval(Limit.scanDuration)
         var visitedElements = Set<AXUIElement>()
-        var currentLevel = windows
+        var currentLevel = windows.map { (element: $0, isInPage: false) }
 
         while !currentLevel.isEmpty {
-            var nextLevel: [AXUIElement] = []
+            var nextLevel: [(element: AXUIElement, isInPage: Bool)] = []
 
-            for element in currentLevel where visitedElements.insert(element).inserted {
+            for (element, isInPage) in currentLevel
+            where visitedElements.insert(element).inserted {
                 guard Date() < deadline else {
                     scan.isComplete = false
                     return scan
@@ -82,10 +103,12 @@ struct AccessibilityScanner {
                             labels: labels,
                             isEnabled: details.isEnabled
                         ))
+                        scan.hasPageButtons = scan.hasPageButtons || isInPage
                     }
                 }
 
-                nextLevel.append(contentsOf: details.children)
+                let isPageContent = isInPage || details.role == Self.pageRole
+                nextLevel.append(contentsOf: details.children.map { ($0, isPageContent) })
             }
 
             currentLevel = nextLevel
