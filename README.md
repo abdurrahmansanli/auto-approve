@@ -4,6 +4,8 @@
 
 A Mac menu bar app that presses buttons for you. Choose an app, type the name of a button, and AutoPress presses it whenever it appears.
 
+[![AutoPress presses “Allow once” in ChatGPT, so ChatGPT can move a screenshot to the Trash](docs/demo.gif)](docs/autopress-demo.mp4)
+
 ## Download
 
 1. Download the disk image (.dmg) from the [latest release](https://github.com/abdurrahmansanli/autopress/releases/latest).
