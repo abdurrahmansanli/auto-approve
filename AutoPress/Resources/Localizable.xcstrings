@@ -34,17 +34,6 @@
         }
       }
     },
-    "buttonList.footer": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "An icon’s label can differ from what you see. A plus icon is often called “Add”."
-          }
-        }
-      }
-    },
     "buttonList.load": {
       "extractionState": "manual",
       "localizations": {
@@ -217,6 +206,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Settings"
+          }
+        }
+      }
+    },
+    "keyword.caseInsensitive": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The keyword is case insensitive."
           }
         }
       }

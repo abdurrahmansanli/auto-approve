@@ -13,10 +13,8 @@ struct KeywordStepView: View {
                 )
             } footer: {
                 Text(String(
-                    localized: "buttonList.footer",
-                    defaultValue: """
-                    An icon’s label can differ from what you see. A plus icon is often called “Add”.
-                    """
+                    localized: "keyword.caseInsensitive",
+                    defaultValue: "The keyword is case insensitive."
                 ))
             }
 

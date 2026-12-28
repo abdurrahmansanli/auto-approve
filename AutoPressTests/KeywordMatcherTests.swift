@@ -14,6 +14,16 @@ final class KeywordMatcherTests: XCTestCase {
         XCTAssertEqual(matchedElements("OK", ["Book"], matchesWholeLabel: true), [])
     }
 
+    func testWholeLabelOnlyIgnoresCase() {
+        XCTAssertEqual(matchedElements("add", ["ADD"], matchesWholeLabel: true), [0])
+        XCTAssertEqual(matchedElements("ADD", ["add"], matchesWholeLabel: true), [0])
+    }
+
+    func testMatchesEnglishLabelWithLetterIInAnyCase() {
+        XCTAssertEqual(matchedElements("INSTALL", ["install"]), [0])
+        XCTAssertEqual(matchedElements("install", ["INSTALL"]), [0])
+    }
+
     func testMatchesTurkishLetters() {
         XCTAssertEqual(matchedElements("izin ver", ["İzin Ver"]), [0])
         XCTAssertEqual(matchedElements("ISINMA", ["ısınma"]), [0])
