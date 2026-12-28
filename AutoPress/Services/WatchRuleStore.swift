@@ -18,6 +18,12 @@ struct WatchRuleStore {
         self.defaults = defaults
     }
 
+    var hasSavedSettings: Bool {
+        [Key.rules, Key.singleRule, Key.offeredPresetIDs].contains {
+            defaults.object(forKey: $0) != nil
+        }
+    }
+
     func loadRules() -> [WatchRule] {
         guard let data = defaults.data(forKey: Key.rules) else {
             return loadSingleRule()

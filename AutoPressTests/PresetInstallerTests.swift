@@ -9,12 +9,12 @@ final class PresetInstallerTests: XCTestCase {
     )
     private let notes = WatchedApplication(bundleIdentifier: "test.notes", name: "Notes")
 
-    func testAddsPresetForInstalledAppSwitchedOff() {
+    func testAddsPresetForInstalledAppSwitchedOn() {
         let result = makeInstaller().newRules(existingRules: [], offeredPresetIDs: [])
 
         XCTAssertEqual(result.rules.map(\.application), [notes])
         XCTAssertEqual(result.rules.map(\.keyword), ["Add"])
-        XCTAssertEqual(result.rules.map(\.isEnabled), [false])
+        XCTAssertEqual(result.rules.map(\.isEnabled), [true])
         XCTAssertEqual(result.offeredPresetIDs, ["notes.add"])
     }
 

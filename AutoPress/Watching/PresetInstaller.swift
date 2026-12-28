@@ -1,4 +1,4 @@
-/// Adds each preset once, switched off, as soon as its app is installed.
+/// Adds each preset once, switched on, as soon as its app is installed.
 struct PresetInstaller {
 
     var presets = WatchPreset.all
@@ -41,7 +41,7 @@ struct PresetInstaller {
         rule.keyword = preset.keyword
         rule.matchesWholeLabel = preset.matchesWholeLabel
         rule.pressMode = preset.pressMode
-        rule.isEnabled = false
+        rule.isEnabled = true
         return rule
     }
 }

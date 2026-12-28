@@ -29,9 +29,16 @@ Each watcher looks for one button in one app. You can choose:
 - **The keyword.** It matches any button whose name contains it, in capitals or not. Turn on **Match the whole label only** to be stricter.
 - **How to press.** Once each time the button appears, every second while it's there, or once and then stop.
 
-If you have Claude or ChatGPT installed, AutoPress adds a watcher for "Apply" in Claude or "Allow" in ChatGPT. Both start switched off.
+If you have Claude or ChatGPT installed, AutoPress adds these watchers for you, already switched on:
 
-## Before you switch a watcher on
+- **Claude:** "Apply"
+- **ChatGPT:** "Allow" and "İzin ver", which is "Allow" in Turkish
+
+They start pressing as soon as you allow Accessibility. You can switch off or remove any of them.
+
+AutoPress also opens when you log in. To stop that, switch off **Open when I log in**.
+
+## Before you allow Accessibility
 
 Buttons like "Allow" are often there so that you can check something first. With a watcher on, AutoPress presses them without asking you, so use it only where you're happy to say yes every time.
 

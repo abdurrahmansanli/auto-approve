@@ -1,4 +1,4 @@
-/// A watcher that AutoPress offers when its app is installed.
+/// A watcher that AutoPress adds when its app is installed.
 struct WatchPreset {
 
     /// Stays the same across releases, so a preset the user removed is not added again.
@@ -18,6 +18,11 @@ struct WatchPreset {
             id: "chatgpt.allow",
             bundleIdentifier: "com.openai.codex",
             keyword: "Allow"
+        ),
+        WatchPreset(
+            id: "chatgpt.allow.turkish",
+            bundleIdentifier: "com.openai.codex",
+            keyword: "İzin ver"
         )
     ]
 }

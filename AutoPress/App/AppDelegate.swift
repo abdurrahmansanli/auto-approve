@@ -22,6 +22,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     private func start(wasLaunchedAtLogin: Bool) {
+        // Runs before the view model saves the presets, which would hide that this is a new user.
+        #if !DEBUG
+        LoginItemDefault().applyOnFirstLaunch()
+        #endif
         statusItemController = StatusItemController(
             viewModel: watcherListViewModel,
             onOpenWindow: { [weak self] in
