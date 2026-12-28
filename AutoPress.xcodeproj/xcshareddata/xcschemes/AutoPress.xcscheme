@@ -4,5 +4,15 @@
    <TestAction buildConfiguration="Debug" shouldUseLaunchSchemeArgsEnv="YES"><Testables><TestableReference skipped="NO"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="DF1F3EDB9115ACB0A1E04209" BuildableName="AutoPressTests.xctest" BlueprintName="AutoPressTests" ReferencedContainer="container:AutoPress.xcodeproj"/></TestableReference></Testables></TestAction>
    <LaunchAction buildConfiguration="Debug"><BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="890A10788493E3D572586E99" BuildableName="AutoPress.app" BlueprintName="AutoPress" ReferencedContainer="container:AutoPress.xcodeproj"/></BuildableProductRunnable></LaunchAction>
    <ProfileAction buildConfiguration="Release"><BuildableProductRunnable runnableDebuggingMode="0"><BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="890A10788493E3D572586E99" BuildableName="AutoPress.app" BlueprintName="AutoPress" ReferencedContainer="container:AutoPress.xcodeproj"/></BuildableProductRunnable></ProfileAction>
-   <ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES"/>
+   <ArchiveAction buildConfiguration="Release" revealArchiveInOrganizer="YES">
+      <PostActions>
+         <ExecutionAction ActionType="Xcode.IDEStandardExecutionActionsCore.ExecutionActionType.ShellScriptAction">
+            <ActionContent title="Notarize" scriptText="&quot;$PROJECT_DIR/scripts/notarize-archive.sh&quot; &quot;$ARCHIVE_PATH&quot;&#10;">
+               <EnvironmentBuildable>
+                  <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="890A10788493E3D572586E99" BuildableName="AutoPress.app" BlueprintName="AutoPress" ReferencedContainer="container:AutoPress.xcodeproj"/>
+               </EnvironmentBuildable>
+            </ActionContent>
+         </ExecutionAction>
+      </PostActions>
+   </ArchiveAction>
 </Scheme>

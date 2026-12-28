@@ -1,0 +1,79 @@
+#!/bin/bash
+# Runs after every archive (AutoPress scheme, Archive post-action). Signs the archived app with
+# Developer ID, has Apple notarize it, staples the ticket and leaves a zip in dist/.
+# Uses the Apple account signed in to Xcode, so there are no credentials here.
+# Usage: notarize-archive.sh <path to .xcarchive>
+
+set -euo pipefail
+
+archive_path="$1"
+project_dir="$(cd "$(dirname "$0")/.." && pwd)"
+options_path="$project_dir/scripts/ExportOptions.plist"
+team_id="$(/usr/libexec/PlistBuddy -c 'Print :teamID' "$options_path")"
+dist_dir="$project_dir/dist"
+log_path="$dist_dir/notarize.log"
+work_dir="$(mktemp -d)"
+
+mkdir -p "$dist_dir"
+exec > "$log_path" 2>&1
+
+notify() {
+    osascript -e 'on run argv' \
+        -e 'display notification (item 1 of argv) with title "AutoPress"' \
+        -e 'end run' "$1" || true
+}
+
+finish() {
+    local status=$?
+    rm -rf "$work_dir"
+
+    if [ "$status" -ne 0 ]; then
+        echo "FAILED"
+        notify "Notarization failed. See dist/notarize.log."
+        open "$log_path" || true
+    fi
+}
+trap finish EXIT
+
+# The build settings Xcode exports to post-actions would leak into this xcodebuild.
+clean_xcodebuild() {
+    env -i HOME="$HOME" USER="$USER" PATH="/usr/bin:/bin:/usr/sbin:/sbin" \
+        ${DEVELOPER_DIR:+DEVELOPER_DIR="$DEVELOPER_DIR"} \
+        xcodebuild "$@"
+}
+
+archive_value() {
+    /usr/libexec/PlistBuddy -c "Print :ApplicationProperties:$1" "$archive_path/Info.plist"
+}
+
+version="$(archive_value CFBundleShortVersionString)"
+build="$(archive_value CFBundleVersion)"
+zip_path="$dist_dir/AutoPress-$version-b$build.zip"
+rm -f "$zip_path"
+
+echo "Sending AutoPress $version ($build) to Apple"
+clean_xcodebuild -exportArchive -archivePath "$archive_path" -exportPath "$work_dir/upload" \
+    -exportOptionsPlist "$options_path" -allowProvisioningUpdates
+
+app_path="$work_dir/notarized/AutoPress.app"
+for _ in $(seq 60); do
+    rm -rf "$work_dir/notarized"
+
+    if clean_xcodebuild -exportNotarizedApp -archivePath "$archive_path" \
+        -exportPath "$work_dir/notarized"; then
+        break
+    fi
+
+    sleep 15
+done
+
+xcrun stapler validate "$app_path"
+codesign --verify --deep --strict \
+    -R="anchor apple generic and certificate leaf[subject.OU] = \"$team_id\"" "$app_path"
+spctl --assess --type execute --verbose=2 "$app_path"
+
+ditto -c -k --keepParent "$app_path" "$work_dir/AutoPress.zip"
+mv "$work_dir/AutoPress.zip" "$zip_path"
+
+echo "DONE $zip_path"
+notify "Version $version ($build) is notarized and ready in dist."
