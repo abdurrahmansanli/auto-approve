@@ -1,0 +1,38 @@
+<img src="AutoPress/Resources/Assets.xcassets/AppIcon.appiconset/icon_128.png" width="96" alt="">
+
+# AutoPress
+
+A Mac menu bar app that presses buttons for you. Choose an app, type the name of a button, and AutoPress presses it whenever it appears.
+
+## Download
+
+1. Download the disk image (.dmg) from the [latest release](https://github.com/abdurrahmansanli/autopress/releases/latest).
+2. Open it and drag AutoPress onto the Applications folder next to it.
+3. Open AutoPress from Applications and click **Allow Accessibility…**. macOS requires this permission before an app can see and press buttons in other apps.
+
+Requires macOS 15 or later. The app is notarized by Apple.
+
+## How it works
+
+Each watcher looks for one button in one app. You can choose:
+
+- **The keyword.** It matches any button whose name contains it, in capitals or not. Turn on **Match the whole label only** to be stricter.
+- **How to press.** Once each time the button appears, every second while it's there, or once and then stop.
+
+If you have Claude or ChatGPT installed, AutoPress adds a watcher for "Apply" in Claude or "Allow" in ChatGPT. Both start switched off.
+
+## Before you switch a watcher on
+
+Buttons like "Allow" are often there so that you can check something first. With a watcher on, AutoPress presses them without asking you, so use it only where you're happy to say yes every time. The keyword "Allow" also matches buttons such as "Always allow" and "Don't allow".
+
+## Privacy
+
+AutoPress has no network code. It reads button names on your Mac to find the one you chose, and your watchers are saved only on your Mac.
+
+## Build it yourself
+
+Open `AutoPress.xcodeproj` in Xcode, choose your own team under **Signing & Capabilities**, and run the AutoPress scheme.
+
+---
+
+Made by Abdurrahman Sanli. AutoPress is an independent project and isn't affiliated with or endorsed by OpenAI or Anthropic. ChatGPT and Claude are trademarks of their owners.
