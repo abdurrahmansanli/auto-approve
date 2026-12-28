@@ -23,7 +23,7 @@ If you have Claude or ChatGPT installed, AutoPress adds a watcher for "Apply" in
 
 ## Before you switch a watcher on
 
-Buttons like "Allow" are often there so that you can check something first. With a watcher on, AutoPress presses them without asking you, so use it only where you're happy to say yes every time. The keyword "Allow" also matches buttons such as "Always allow" and "Don't allow".
+Buttons like "Allow" are often there so that you can check something first. With a watcher on, AutoPress presses them without asking you, so use it only where you're happy to say yes every time.
 
 ## Privacy
 
