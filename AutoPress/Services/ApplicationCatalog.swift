@@ -35,6 +35,12 @@ struct ApplicationCatalog {
         )
     }
 
+    func installedApplication(bundleIdentifier: String) -> WatchedApplication? {
+        NSWorkspace.shared
+            .urlForApplication(withBundleIdentifier: bundleIdentifier)
+            .flatMap(application(at:))
+    }
+
     func processIdentifiers(of application: WatchedApplication) -> [pid_t] {
         NSRunningApplication
             .runningApplications(withBundleIdentifier: application.bundleIdentifier)

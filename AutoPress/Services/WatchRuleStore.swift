@@ -8,6 +8,7 @@ struct WatchRuleStore {
         static let rules = "watchRules"
         static let singleRule = "watchRule"
         static let singleRuleIsWatching = "isWatching"
+        static let offeredPresetIDs = "offeredPresetIDs"
     }
 
     private let defaults: UserDefaults
@@ -31,6 +32,14 @@ struct WatchRuleStore {
         } catch {
             logger.error("Could not save the rules: \(error.localizedDescription)")
         }
+    }
+
+    func loadOfferedPresetIDs() -> Set<String> {
+        Set(defaults.stringArray(forKey: Key.offeredPresetIDs) ?? [])
+    }
+
+    func saveOfferedPresetIDs(_ presetIDs: Set<String>) {
+        defaults.set(presetIDs.sorted(), forKey: Key.offeredPresetIDs)
     }
 
     /// Version 1.0 supported one rule and stored it separately from its on/off state.

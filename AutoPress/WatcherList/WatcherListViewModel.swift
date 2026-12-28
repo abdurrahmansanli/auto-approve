@@ -15,6 +15,7 @@ final class WatcherListViewModel: ObservableObject {
     init() {
         rules = ruleStore.loadRules()
         hasPermission = permission.isGranted
+        addNewPresets()
         bindPermission()
     }
 
@@ -120,6 +121,26 @@ final class WatcherListViewModel: ObservableObject {
             localized: "status.lastPress",
             defaultValue: "Last pressed “\(lastPress.label)” at \(time)"
         )
+    }
+
+    private func addNewPresets() {
+        let offeredPresetIDs = ruleStore.loadOfferedPresetIDs()
+        let presetInstaller = PresetInstaller(
+            installedApplication: ApplicationCatalog().installedApplication(bundleIdentifier:)
+        )
+        let result = presetInstaller.newRules(
+            existingRules: rules,
+            offeredPresetIDs: offeredPresetIDs
+        )
+
+        if !result.rules.isEmpty {
+            rules += result.rules
+            ruleStore.saveRules(rules)
+        }
+
+        if result.offeredPresetIDs != offeredPresetIDs {
+            ruleStore.saveOfferedPresetIDs(result.offeredPresetIDs)
+        }
     }
 
     private func bindPermission() {

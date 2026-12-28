@@ -54,6 +54,11 @@
 		F2DB9181DEBDD5ED4DAD69B7 /* WatchedApplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE846F3389B65448D08C66DB /* WatchedApplication.swift */; };
 		E001B657778BCA15281C4E0A /* WatchedApplication.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE846F3389B65448D08C66DB /* WatchedApplication.swift */; };
 		A6AB261492D886BEDD148E94 /* PressDecider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E70F3445A7D72273C7E304 /* PressDecider.swift */; };
+		A17C3E5D90B24F6881D2C504 /* WatchPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17C3E5D90B24F6881D2C501 /* WatchPreset.swift */; };
+		A17C3E5D90B24F6881D2C505 /* WatchPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17C3E5D90B24F6881D2C501 /* WatchPreset.swift */; };
+		A17C3E5D90B24F6881D2C506 /* PresetInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17C3E5D90B24F6881D2C502 /* PresetInstaller.swift */; };
+		A17C3E5D90B24F6881D2C507 /* PresetInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17C3E5D90B24F6881D2C502 /* PresetInstaller.swift */; };
+		A17C3E5D90B24F6881D2C508 /* PresetInstallerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17C3E5D90B24F6881D2C503 /* PresetInstallerTests.swift */; };
 		18C7ED9C51584D7EF052E971 /* PressDecider.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5E70F3445A7D72273C7E304 /* PressDecider.swift */; };
 		1D0445F27FC5496166DC0B86 /* KeywordMatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5B474C5DCD7543BB4EDE2B0 /* KeywordMatcherTests.swift */; };
 		D0DD8F2EA115FE2BC56A6474 /* PressDeciderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00298E6C954F5FA290740DC /* PressDeciderTests.swift */; };
@@ -101,6 +106,9 @@
 		6C99680E272D97E6A0AD5725 /* WatchRule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRule.swift; sourceTree = "<group>"; };
 		DE846F3389B65448D08C66DB /* WatchedApplication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchedApplication.swift; sourceTree = "<group>"; };
 		E5E70F3445A7D72273C7E304 /* PressDecider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressDecider.swift; sourceTree = "<group>"; };
+		A17C3E5D90B24F6881D2C501 /* WatchPreset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchPreset.swift; sourceTree = "<group>"; };
+		A17C3E5D90B24F6881D2C502 /* PresetInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetInstaller.swift; sourceTree = "<group>"; };
+		A17C3E5D90B24F6881D2C503 /* PresetInstallerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PresetInstallerTests.swift; sourceTree = "<group>"; };
 		C5B474C5DCD7543BB4EDE2B0 /* KeywordMatcherTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeywordMatcherTests.swift; sourceTree = "<group>"; };
 		F00298E6C954F5FA290740DC /* PressDeciderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressDeciderTests.swift; sourceTree = "<group>"; };
 		7289C81D7C23DD608F04630A /* WatchRuleStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRuleStoreTests.swift; sourceTree = "<group>"; };
@@ -212,6 +220,7 @@
 				92698CD69150244F9187960A /* FoundButton.swift */,
 				621FCFC221D9C660A88D4AF4 /* PressMode.swift */,
 				87A33D86985ACCCCF7CF146C /* WatchEvent.swift */,
+				A17C3E5D90B24F6881D2C501 /* WatchPreset.swift */,
 				6C99680E272D97E6A0AD5725 /* WatchRule.swift */,
 				DE846F3389B65448D08C66DB /* WatchedApplication.swift */,
 			);
@@ -223,6 +232,7 @@
 			children = (
 				D70027988B6BB3132C573A1A /* KeywordMatcher.swift */,
 				2E223FAEF2E8137594539AAE /* Models */,
+				A17C3E5D90B24F6881D2C502 /* PresetInstaller.swift */,
 				E5E70F3445A7D72273C7E304 /* PressDecider.swift */,
 			);
 			path = Watching;
@@ -247,6 +257,7 @@
 			isa = PBXGroup;
 			children = (
 				C5B474C5DCD7543BB4EDE2B0 /* KeywordMatcherTests.swift */,
+				A17C3E5D90B24F6881D2C503 /* PresetInstallerTests.swift */,
 				F00298E6C954F5FA290740DC /* PressDeciderTests.swift */,
 				A17C3E5D90B24F6881D2C404 /* ChromiumDetectorTests.swift */,
 				7289C81D7C23DD608F04630A /* WatchRuleStoreTests.swift */,
@@ -406,6 +417,8 @@
 				43F5767D42BBBD444B216DA3 /* WatchRule.swift in Sources */,
 				F2DB9181DEBDD5ED4DAD69B7 /* WatchedApplication.swift in Sources */,
 				A6AB261492D886BEDD148E94 /* PressDecider.swift in Sources */,
+				A17C3E5D90B24F6881D2C504 /* WatchPreset.swift in Sources */,
+				A17C3E5D90B24F6881D2C506 /* PresetInstaller.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -422,6 +435,9 @@
 				A216A6D399C6F8C15B1B1DB6 /* WatchRule.swift in Sources */,
 				E001B657778BCA15281C4E0A /* WatchedApplication.swift in Sources */,
 				18C7ED9C51584D7EF052E971 /* PressDecider.swift in Sources */,
+				A17C3E5D90B24F6881D2C505 /* WatchPreset.swift in Sources */,
+				A17C3E5D90B24F6881D2C507 /* PresetInstaller.swift in Sources */,
+				A17C3E5D90B24F6881D2C508 /* PresetInstallerTests.swift in Sources */,
 				1D0445F27FC5496166DC0B86 /* KeywordMatcherTests.swift in Sources */,
 				D0DD8F2EA115FE2BC56A6474 /* PressDeciderTests.swift in Sources */,
 				7DE792C1FBB9D05F513CB54E /* WatchRuleStoreTests.swift in Sources */,
@@ -437,7 +453,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEVELOPMENT_TEAM = H5L839368Y;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -458,7 +474,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 6;
+				CURRENT_PROJECT_VERSION = 7;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = H5L839368Y;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
