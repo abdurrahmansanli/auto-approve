@@ -33,6 +33,10 @@ AutoPress has no network code. It reads button names on your Mac to find the one
 
 Open `AutoPress.xcodeproj` in Xcode, choose your own team under **Signing & Capabilities**, and run the AutoPress scheme.
 
+## Licence
+
+AutoPress is open source under the [MIT licence](LICENSE).
+
 ---
 
 Made by Abdurrahman Sanli. AutoPress is an independent project and isn't affiliated with or endorsed by OpenAI or Anthropic. ChatGPT and Claude are trademarks of their owners.
