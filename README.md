@@ -45,7 +45,7 @@ This repository, its code and the AutoPress app are free and open source under t
 
 ## About the developer
 
-AutoPress is made by Abdurrahman Sanli.
+AutoPress is made by Abdurrahman Sanli. Want to get in touch? [Message me on LinkedIn](https://www.linkedin.com/in/abdurrahmansanli/).
 
 ---
 
