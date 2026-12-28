@@ -6,6 +6,12 @@ AutoPress saves you from babysitting AI apps. You give ChatGPT or Claude a long 
 
 AutoPress is a Mac menu bar app that clicks it for you. Choose an app, type the name of a button, and AutoPress presses that button whenever it appears. It works with other Mac apps too.
 
+## Screenshot
+
+<img src="docs/screenshot.png" width="552" alt="The AutoPress window with a watcher that presses Apply in Claude and one that presses Allow in ChatGPT, both switched on">
+
+## Video
+
 [![AutoPress presses “Allow once” in ChatGPT, so ChatGPT can move a screenshot to the Trash](docs/demo.gif)](docs/autopress-demo.mp4)
 
 ## Download
