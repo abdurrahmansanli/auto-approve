@@ -29,7 +29,7 @@ Buttons like "Allow" are often there so that you can check something first. With
 
 AutoPress has no network code. It reads button names on your Mac to find the one you chose, and your watchers are saved only on your Mac.
 
-## Build it yourself
+## Build it yourself if you want (optional)
 
 Open `AutoPress.xcodeproj` in Xcode, choose your own team under **Signing & Capabilities**, and run the AutoPress scheme.
 
