@@ -2,7 +2,8 @@ import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
 
-    private let watcherListViewModel = WatcherListViewModel()
+    private let relocationPrompt = RelocationPrompt()
+    private lazy var watcherListViewModel = WatcherListViewModel()
     private var statusItemController: StatusItemController?
 
     private lazy var watcherListWindowController = WatcherListWindowController(
@@ -10,6 +11,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     )
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        let wasLaunchedAtLogin = wasLaunchedAtLogin
+        #if DEBUG
+        start(wasLaunchedAtLogin: wasLaunchedAtLogin)
+        #else
+        relocationPrompt.offerIfNeeded { [weak self] in
+            self?.start(wasLaunchedAtLogin: wasLaunchedAtLogin)
+        }
+        #endif
+    }
+
+    private func start(wasLaunchedAtLogin: Bool) {
         statusItemController = StatusItemController(
             viewModel: watcherListViewModel,
             onOpenWindow: { [weak self] in
@@ -27,6 +39,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         _ sender: NSApplication,
         hasVisibleWindows: Bool
     ) -> Bool {
+        // Still asking about the move to Applications.
+        guard statusItemController != nil else {
+            return false
+        }
+
         showWatcherList()
         return false
     }

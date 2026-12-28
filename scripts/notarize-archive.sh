@@ -1,6 +1,8 @@
 #!/bin/bash
 # Runs after every archive (AutoPress scheme, Archive post-action). Signs the archived app with
-# Developer ID, has Apple notarize it, staples the ticket and leaves a zip in dist/.
+# Developer ID, has Apple notarize it, staples the ticket and leaves a disk image in dist/.
+# The disk image itself is unsigned: Xcode's cloud-managed Developer ID only signs archives.
+# disk-image-layout is the .DS_Store that places AutoPress next to the Applications shortcut.
 # Uses the Apple account signed in to Xcode, so there are no credentials here.
 # Usage: notarize-archive.sh <path to .xcarchive>
 
@@ -48,8 +50,8 @@ archive_value() {
 
 version="$(archive_value CFBundleShortVersionString)"
 build="$(archive_value CFBundleVersion)"
-zip_path="$dist_dir/AutoPress-$version-b$build.zip"
-rm -f "$zip_path"
+image_path="$dist_dir/AutoPress-$version-b$build.dmg"
+rm -f "$image_path"
 
 echo "Sending AutoPress $version ($build) to Apple"
 clean_xcodebuild -exportArchive -archivePath "$archive_path" -exportPath "$work_dir/upload" \
@@ -72,8 +74,15 @@ codesign --verify --deep --strict \
     -R="anchor apple generic and certificate leaf[subject.OU] = \"$team_id\"" "$app_path"
 spctl --assess --type execute --verbose=2 "$app_path"
 
-ditto -c -k --keepParent "$app_path" "$work_dir/AutoPress.zip"
-mv "$work_dir/AutoPress.zip" "$zip_path"
+image_dir="$work_dir/image"
+mkdir "$image_dir"
+ditto "$app_path" "$image_dir/AutoPress.app"
+ln -s /Applications "$image_dir/Applications"
+cp "$project_dir/scripts/disk-image-layout" "$image_dir/.DS_Store"
+hdiutil create -volname AutoPress -srcfolder "$image_dir" -fs HFS+ -format UDZO \
+    "$work_dir/AutoPress.dmg"
+hdiutil verify "$work_dir/AutoPress.dmg"
+mv "$work_dir/AutoPress.dmg" "$image_path"
 
-echo "DONE $zip_path"
+echo "DONE $image_path"
 notify "Version $version ($build) is notarized and ready in dist."

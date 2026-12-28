@@ -63,6 +63,14 @@
 		1D0445F27FC5496166DC0B86 /* KeywordMatcherTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5B474C5DCD7543BB4EDE2B0 /* KeywordMatcherTests.swift */; };
 		D0DD8F2EA115FE2BC56A6474 /* PressDeciderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00298E6C954F5FA290740DC /* PressDeciderTests.swift */; };
 		7DE792C1FBB9D05F513CB54E /* WatchRuleStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7289C81D7C23DD608F04630A /* WatchRuleStoreTests.swift */; };
+		B28D4F6EA1C35A7992E3D002 /* InstallLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28D4F6EA1C35A7992E3D001 /* InstallLocation.swift */; };
+		B28D4F6EA1C35A7992E3D003 /* InstallLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28D4F6EA1C35A7992E3D001 /* InstallLocation.swift */; };
+		B28D4F6EA1C35A7992E3D005 /* ApplicationInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28D4F6EA1C35A7992E3D004 /* ApplicationInstaller.swift */; };
+		B28D4F6EA1C35A7992E3D006 /* ApplicationInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28D4F6EA1C35A7992E3D004 /* ApplicationInstaller.swift */; };
+		B28D4F6EA1C35A7992E3D008 /* ApplicationRelocator.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28D4F6EA1C35A7992E3D007 /* ApplicationRelocator.swift */; };
+		B28D4F6EA1C35A7992E3D00A /* RelocationPrompt.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28D4F6EA1C35A7992E3D009 /* RelocationPrompt.swift */; };
+		B28D4F6EA1C35A7992E3D00C /* InstallLocationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28D4F6EA1C35A7992E3D00B /* InstallLocationTests.swift */; };
+		B28D4F6EA1C35A7992E3D00E /* ApplicationInstallerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B28D4F6EA1C35A7992E3D00D /* ApplicationInstallerTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -114,6 +122,12 @@
 		7289C81D7C23DD608F04630A /* WatchRuleStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRuleStoreTests.swift; sourceTree = "<group>"; };
 		D2A57DC1D883FD21FB995169 /* AutoPress.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AutoPress.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9301C2A72C0F099D0313099F /* AutoPressTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AutoPressTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B28D4F6EA1C35A7992E3D001 /* InstallLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallLocation.swift; sourceTree = "<group>"; };
+		B28D4F6EA1C35A7992E3D004 /* ApplicationInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationInstaller.swift; sourceTree = "<group>"; };
+		B28D4F6EA1C35A7992E3D007 /* ApplicationRelocator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationRelocator.swift; sourceTree = "<group>"; };
+		B28D4F6EA1C35A7992E3D009 /* RelocationPrompt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelocationPrompt.swift; sourceTree = "<group>"; };
+		B28D4F6EA1C35A7992E3D00B /* InstallLocationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstallLocationTests.swift; sourceTree = "<group>"; };
+		B28D4F6EA1C35A7992E3D00D /* ApplicationInstallerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ApplicationInstallerTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -124,6 +138,25 @@
 				ECBE366361A574BFBF133378 /* AutoPressApp.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		B28D4F6EA1C35A7992E3D010 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				B28D4F6EA1C35A7992E3D001 /* InstallLocation.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		B28D4F6EA1C35A7992E3D00F /* Installation */ = {
+			isa = PBXGroup;
+			children = (
+				B28D4F6EA1C35A7992E3D004 /* ApplicationInstaller.swift */,
+				B28D4F6EA1C35A7992E3D007 /* ApplicationRelocator.swift */,
+				B28D4F6EA1C35A7992E3D009 /* RelocationPrompt.swift */,
+				B28D4F6EA1C35A7992E3D010 /* Models */,
+			);
+			path = Installation;
 			sourceTree = "<group>";
 		};
 		A23ACC4F55B575C13FBB044C /* LoginItem */ = {
@@ -242,6 +275,7 @@
 			isa = PBXGroup;
 			children = (
 				C8E10309A18F6BDBB3687CFA /* App */,
+				B28D4F6EA1C35A7992E3D00F /* Installation */,
 				A23ACC4F55B575C13FBB044C /* LoginItem */,
 				DE1140C5C282E2E4B4CF7721 /* Resources */,
 				A6F06F46F85789A442445D16 /* Services */,
@@ -260,6 +294,8 @@
 				A17C3E5D90B24F6881D2C503 /* PresetInstallerTests.swift */,
 				F00298E6C954F5FA290740DC /* PressDeciderTests.swift */,
 				A17C3E5D90B24F6881D2C404 /* ChromiumDetectorTests.swift */,
+				B28D4F6EA1C35A7992E3D00B /* InstallLocationTests.swift */,
+				B28D4F6EA1C35A7992E3D00D /* ApplicationInstallerTests.swift */,
 				7289C81D7C23DD608F04630A /* WatchRuleStoreTests.swift */,
 			);
 			path = AutoPressTests;
@@ -419,6 +455,10 @@
 				A6AB261492D886BEDD148E94 /* PressDecider.swift in Sources */,
 				A17C3E5D90B24F6881D2C504 /* WatchPreset.swift in Sources */,
 				A17C3E5D90B24F6881D2C506 /* PresetInstaller.swift in Sources */,
+				B28D4F6EA1C35A7992E3D002 /* InstallLocation.swift in Sources */,
+				B28D4F6EA1C35A7992E3D005 /* ApplicationInstaller.swift in Sources */,
+				B28D4F6EA1C35A7992E3D008 /* ApplicationRelocator.swift in Sources */,
+				B28D4F6EA1C35A7992E3D00A /* RelocationPrompt.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -437,6 +477,10 @@
 				18C7ED9C51584D7EF052E971 /* PressDecider.swift in Sources */,
 				A17C3E5D90B24F6881D2C505 /* WatchPreset.swift in Sources */,
 				A17C3E5D90B24F6881D2C507 /* PresetInstaller.swift in Sources */,
+				B28D4F6EA1C35A7992E3D003 /* InstallLocation.swift in Sources */,
+				B28D4F6EA1C35A7992E3D006 /* ApplicationInstaller.swift in Sources */,
+				B28D4F6EA1C35A7992E3D00C /* InstallLocationTests.swift in Sources */,
+				B28D4F6EA1C35A7992E3D00E /* ApplicationInstallerTests.swift in Sources */,
 				A17C3E5D90B24F6881D2C508 /* PresetInstallerTests.swift in Sources */,
 				1D0445F27FC5496166DC0B86 /* KeywordMatcherTests.swift in Sources */,
 				D0DD8F2EA115FE2BC56A6474 /* PressDeciderTests.swift in Sources */,
@@ -453,7 +497,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEVELOPMENT_TEAM = H5L839368Y;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -474,7 +518,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 7;
+				CURRENT_PROJECT_VERSION = 8;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = H5L839368Y;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;

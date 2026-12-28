@@ -419,6 +419,105 @@
         }
       }
     },
+    "relocation.decline": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not Now"
+          }
+        }
+      }
+    },
+    "relocation.failed.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can drag it there yourself in Finder. %@"
+          }
+        }
+      }
+    },
+    "relocation.failed.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoPress couldn't move to your Applications folder"
+          }
+        }
+      }
+    },
+    "relocation.move.button": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Applications"
+          }
+        }
+      }
+    },
+    "relocation.move.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoPress works best from there. It will move itself and reopen."
+          }
+        }
+      }
+    },
+    "relocation.move.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move AutoPress to your Applications folder?"
+          }
+        }
+      }
+    },
+    "relocation.replace.button": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace"
+          }
+        }
+      }
+    },
+    "relocation.replace.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is already a copy there. AutoPress can replace it with this one and reopen. Your watchers are kept."
+          }
+        }
+      }
+    },
+    "relocation.replace.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace the AutoPress in your Applications folder?"
+          }
+        }
+      }
+    },
     "remove.confirm": {
       "extractionState": "manual",
       "localizations": {
