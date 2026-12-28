@@ -9,6 +9,7 @@ final class WatcherListWindowController: NSWindowController {
         window.title = "AutoPress"
         window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
         window.isReleasedWhenClosed = false
+        window.collectionBehavior = .moveToActiveSpace
         window.setContentSize(NSSize(width: 560, height: 520))
         window.center()
         super.init(window: window)
@@ -19,10 +20,12 @@ final class WatcherListWindowController: NSWindowController {
         nil
     }
 
+    /// macOS refuses plain `activate()` after a click on the menu bar icon, which leaves the window
+    /// behind the active app.
     func present() {
+        NSApp.activate(ignoringOtherApps: true)
         window?.deminiaturize(nil)
         showWindow(nil)
         window?.makeKeyAndOrderFront(nil)
-        NSApp.activate()
     }
 }
