@@ -33,9 +33,9 @@ AutoPress has no network code. It reads button names on your Mac to find the one
 
 Open `AutoPress.xcodeproj` in Xcode, choose your own team under **Signing & Capabilities**, and run the AutoPress scheme.
 
-## Licence
+## Open source, at your own responsibility
 
-AutoPress is open source under the [MIT licence](LICENSE).
+This repository, its code and the AutoPress app are free and open source under the [MIT licence](LICENSE). They come as is, without any warranty. You choose which buttons AutoPress presses, and you're responsible for how you use it and for what those presses do.
 
 ---
 
