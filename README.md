@@ -8,7 +8,7 @@ AutoPress is a Mac menu bar app that clicks it for you. Choose an app, type the 
 
 ## Screenshot
 
-<img src="docs/screenshot.png" width="552" alt="The AutoPress window with a watcher that presses Apply in Claude and one that presses Allow in ChatGPT, both switched on">
+<img src="docs/screenshot.png" width="440" alt="The AutoPress window with a watcher that presses Apply in Claude and one that presses Allow in ChatGPT, both switched on">
 
 ## Video
 
