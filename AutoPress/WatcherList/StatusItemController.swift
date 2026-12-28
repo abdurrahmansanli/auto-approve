@@ -1,0 +1,65 @@
+import AppKit
+import Combine
+import SwiftUI
+
+/// Opens the window on click and shows the menu on right-click or Control-click.
+final class StatusItemController: NSObject {
+
+    private let statusItem = NSStatusBar.system.statusItem(
+        withLength: NSStatusItem.squareLength
+    )
+    private let menu: NSMenu
+    private let onOpenWindow: () -> Void
+    private var cancellables = Set<AnyCancellable>()
+
+    init(viewModel: WatcherListViewModel, onOpenWindow: @escaping () -> Void) {
+        self.onOpenWindow = onOpenWindow
+        menu = NSHostingMenu(
+            rootView: StatusMenuView(viewModel: viewModel, onOpenWindow: onOpenWindow)
+        )
+        super.init()
+        configureButton()
+        bindIcon(to: viewModel)
+    }
+
+    private func configureButton() {
+        statusItem.button?.target = self
+        statusItem.button?.action = #selector(handleClick)
+        statusItem.button?.sendAction(on: [.leftMouseUp, .rightMouseUp])
+    }
+
+    private func bindIcon(to viewModel: WatcherListViewModel) {
+        viewModel.isAnyWatcherEnabled
+            .sink { [weak self] isAnyWatcherEnabled in
+                self?.statusItem.button?.image = NSImage(
+                    systemSymbolName: isAnyWatcherEnabled ? "cursorarrow.rays" : "cursorarrow",
+                    accessibilityDescription: "AutoPress"
+                )
+            }
+            .store(in: &cancellables)
+    }
+
+    @objc private func handleClick() {
+        if isMenuClick(NSApp.currentEvent) {
+            showMenu()
+        } else {
+            onOpenWindow()
+        }
+    }
+
+    private func isMenuClick(_ event: NSEvent?) -> Bool {
+        guard let event else {
+            return false
+        }
+
+        return event.type == .rightMouseUp
+            || (event.type == .leftMouseUp && event.modifierFlags.contains(.control))
+    }
+
+    /// The menu is attached only while it is open, otherwise every click would show it.
+    private func showMenu() {
+        statusItem.menu = menu
+        statusItem.button?.performClick(nil)
+        statusItem.menu = nil
+    }
+}

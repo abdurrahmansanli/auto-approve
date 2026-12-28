@@ -2,13 +2,20 @@ import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate {
 
-    let watcherListViewModel = WatcherListViewModel()
+    private let watcherListViewModel = WatcherListViewModel()
+    private var statusItemController: StatusItemController?
 
     private lazy var watcherListWindowController = WatcherListWindowController(
         viewModel: watcherListViewModel
     )
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        statusItemController = StatusItemController(
+            viewModel: watcherListViewModel,
+            onOpenWindow: { [weak self] in
+                self?.showWatcherList()
+            }
+        )
         watcherListViewModel.startEnabledWatchers()
 
         if !wasLaunchedAtLogin || !watcherListViewModel.hasPermission {
@@ -28,7 +35,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         false
     }
 
-    func showWatcherList() {
+    private func showWatcherList() {
         watcherListWindowController.present()
     }
 

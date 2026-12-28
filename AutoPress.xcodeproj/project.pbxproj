@@ -32,7 +32,7 @@
 		3D4E08FA2662B98F3A130C97 /* PressRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7459E8196E5D36E5BFF76D /* PressRecord.swift */; };
 		8E6BEB6A6306B4BC83B47BDA /* RunningWatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB97241B34699B305E0C2DE2 /* RunningWatcher.swift */; };
 		FA8388C2C267CD46DC19E309 /* WatcherState.swift in Sources */ = {isa = PBXBuildFile; fileRef = CBF3BE971FA13A063CF9F470 /* WatcherState.swift */; };
-		34ED4F15F2FFD3E0A62E445B /* StatusIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A626D3B9113C191080D5EA0 /* StatusIconView.swift */; };
+		34ED4F15F2FFD3E0A62E445B /* StatusItemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A626D3B9113C191080D5EA0 /* StatusItemController.swift */; };
 		8040BD652EA72D7D41D8134B /* StatusMenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2A493B3EB47D9F62C6C3D16 /* StatusMenuView.swift */; };
 		D6B1B99736B218F03BDD4CB0 /* WatcherListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC6E720EAA2D6AA9401253D4 /* WatcherListView.swift */; };
 		D1D424A83257952C0D31E568 /* WatcherListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA21B9CF252191DF93C737B5 /* WatcherListViewModel.swift */; };
@@ -82,7 +82,7 @@
 		1F7459E8196E5D36E5BFF76D /* PressRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressRecord.swift; sourceTree = "<group>"; };
 		AB97241B34699B305E0C2DE2 /* RunningWatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RunningWatcher.swift; sourceTree = "<group>"; };
 		CBF3BE971FA13A063CF9F470 /* WatcherState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatcherState.swift; sourceTree = "<group>"; };
-		1A626D3B9113C191080D5EA0 /* StatusIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusIconView.swift; sourceTree = "<group>"; };
+		1A626D3B9113C191080D5EA0 /* StatusItemController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusItemController.swift; sourceTree = "<group>"; };
 		B2A493B3EB47D9F62C6C3D16 /* StatusMenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusMenuView.swift; sourceTree = "<group>"; };
 		CC6E720EAA2D6AA9401253D4 /* WatcherListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatcherListView.swift; sourceTree = "<group>"; };
 		DA21B9CF252191DF93C737B5 /* WatcherListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatcherListViewModel.swift; sourceTree = "<group>"; };
@@ -189,7 +189,7 @@
 			isa = PBXGroup;
 			children = (
 				DA2A6728B5BECE34DF7D1858 /* Models */,
-				1A626D3B9113C191080D5EA0 /* StatusIconView.swift */,
+				1A626D3B9113C191080D5EA0 /* StatusItemController.swift */,
 				B2A493B3EB47D9F62C6C3D16 /* StatusMenuView.swift */,
 				CC6E720EAA2D6AA9401253D4 /* WatcherListView.swift */,
 				DA21B9CF252191DF93C737B5 /* WatcherListViewModel.swift */,
@@ -384,7 +384,7 @@
 				3D4E08FA2662B98F3A130C97 /* PressRecord.swift in Sources */,
 				8E6BEB6A6306B4BC83B47BDA /* RunningWatcher.swift in Sources */,
 				FA8388C2C267CD46DC19E309 /* WatcherState.swift in Sources */,
-				34ED4F15F2FFD3E0A62E445B /* StatusIconView.swift in Sources */,
+				34ED4F15F2FFD3E0A62E445B /* StatusItemController.swift in Sources */,
 				8040BD652EA72D7D41D8134B /* StatusMenuView.swift in Sources */,
 				D6B1B99736B218F03BDD4CB0 /* WatcherListView.swift in Sources */,
 				D1D424A83257952C0D31E568 /* WatcherListViewModel.swift in Sources */,
@@ -427,7 +427,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = H5L839368Y;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -448,7 +448,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = H5L839368Y;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;

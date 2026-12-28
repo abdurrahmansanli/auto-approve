@@ -18,8 +18,11 @@ final class WatcherListViewModel: ObservableObject {
         bindPermission()
     }
 
-    var isAnyWatcherEnabled: Bool {
-        rules.contains(where: \.isEnabled)
+    var isAnyWatcherEnabled: AnyPublisher<Bool, Never> {
+        $rules
+            .map { $0.contains(where: \.isEnabled) }
+            .removeDuplicates()
+            .eraseToAnyPublisher()
     }
 
     var creditText: String {

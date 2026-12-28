@@ -6,12 +6,12 @@ struct AutoPressApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
 
     var body: some Scene {
-        MenuBarExtra {
-            StatusMenuView(viewModel: appDelegate.watcherListViewModel) {
-                appDelegate.showWatcherList()
-            }
-        } label: {
-            StatusIconView(viewModel: appDelegate.watcherListViewModel)
+        // The window and menu bar icon are AppKit. This scene only provides the standard main menu.
+        Settings {
+            EmptyView()
+        }
+        .commands {
+            CommandGroup(replacing: .appSettings) {}
         }
     }
 }
