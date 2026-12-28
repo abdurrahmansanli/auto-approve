@@ -7,15 +7,22 @@ struct WatcherListView: View {
     @State private var ruleToRemove: WatchRule?
 
     var body: some View {
-        Form {
-            if !viewModel.hasPermission {
-                permissionSection
-            }
+        VStack(spacing: 0) {
+            Form {
+                if !viewModel.hasPermission {
+                    permissionSection
+                }
 
-            watcherSection
-            LoginItemSection()
+                watcherSection
+                LoginItemSection()
+            }
+            .formStyle(.grouped)
+
+            Text(viewModel.creditText)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .padding(.bottom)
         }
-        .formStyle(.grouped)
         .frame(minWidth: 500, minHeight: 400)
         .sheet(item: $editorViewModel) { editorViewModel in
             WatcherEditorView(viewModel: editorViewModel) { rule in

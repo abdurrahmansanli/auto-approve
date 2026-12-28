@@ -254,6 +254,17 @@
         }
       }
     },
+    "list.credit": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AutoPress %@, made by Abdurrahman Sanli"
+          }
+        }
+      }
+    },
     "list.empty.message": {
       "extractionState": "manual",
       "localizations": {

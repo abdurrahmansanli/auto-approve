@@ -22,6 +22,16 @@ final class WatcherListViewModel: ObservableObject {
         rules.contains(where: \.isEnabled)
     }
 
+    var creditText: String {
+        let version = Bundle.main.object(
+            forInfoDictionaryKey: "CFBundleShortVersionString"
+        ) as? String ?? ""
+        return String(
+            localized: "list.credit",
+            defaultValue: "AutoPress \(version), made by Abdurrahman Sanli"
+        )
+    }
+
     func startEnabledWatchers() {
         rules.filter(\.isEnabled).forEach(startWatcher)
     }
