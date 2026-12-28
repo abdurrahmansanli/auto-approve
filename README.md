@@ -43,6 +43,10 @@ Open `AutoPress.xcodeproj` in Xcode, choose your own team under **Signing & Capa
 
 This repository, its code and the AutoPress app are free and open source under the [MIT licence](LICENSE). They come as is, without any warranty. You choose which buttons AutoPress presses, and you're responsible for how you use it and for what those presses do.
 
+## About the developer
+
+AutoPress is made by Abdurrahman Sanli.
+
 ---
 
-Made by Abdurrahman Sanli. AutoPress is an independent project and isn't affiliated with or endorsed by OpenAI or Anthropic. ChatGPT and Claude are trademarks of their owners.
+AutoPress is an independent project and isn't affiliated with or endorsed by OpenAI or Anthropic. ChatGPT and Claude are trademarks of their owners.
