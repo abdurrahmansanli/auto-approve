@@ -55,6 +55,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         return false
     }
 
+    /// A click on the menu bar icon is left to the icon, which would otherwise reopen the window.
+    /// Without permission the window stays, so that it is still there after System Settings.
+    func applicationDidResignActive(_ notification: Notification) {
+        guard let statusItemController,
+              !statusItemController.isMouseOverIcon,
+              watcherListViewModel.hasPermission else {
+            return
+        }
+
+        watcherListWindowController.hideAfterClickOutside()
+    }
+
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         false
     }

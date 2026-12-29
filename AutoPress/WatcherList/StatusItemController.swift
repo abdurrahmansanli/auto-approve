@@ -26,6 +26,10 @@ final class StatusItemController: NSObject {
         bindIcon(to: viewModel)
     }
 
+    var isMouseOverIcon: Bool {
+        statusItem.button?.window?.frame.contains(NSEvent.mouseLocation) ?? false
+    }
+
     private func configureButton() {
         statusItem.button?.target = self
         statusItem.button?.action = #selector(handleClick)

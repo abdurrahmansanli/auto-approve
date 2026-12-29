@@ -35,6 +35,15 @@ final class WatcherListWindowController: NSWindowController {
         NSApp.hide(nil)
     }
 
+    /// An open sheet keeps the window up, because its text may come from another app.
+    func hideAfterClickOutside() {
+        guard let window, window.isVisible, window.attachedSheet == nil else {
+            return
+        }
+
+        window.orderOut(nil)
+    }
+
     /// macOS refuses plain `activate()` after a click on the menu bar icon, which leaves the window
     /// behind the active app.
     func present() {
