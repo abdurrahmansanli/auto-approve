@@ -2,18 +2,22 @@ import AppKit
 import Combine
 import SwiftUI
 
-/// Opens the window on click and shows the menu on right-click or Control-click.
+/// Shows or hides the window on click and shows the menu on right-click or Control-click.
 final class StatusItemController: NSObject {
 
     private let statusItem = NSStatusBar.system.statusItem(
         withLength: NSStatusItem.squareLength
     )
     private let menu: NSMenu
-    private let onOpenWindow: () -> Void
+    private let onToggleWindow: () -> Void
     private var cancellables = Set<AnyCancellable>()
 
-    init(viewModel: WatcherListViewModel, onOpenWindow: @escaping () -> Void) {
-        self.onOpenWindow = onOpenWindow
+    init(
+        viewModel: WatcherListViewModel,
+        onToggleWindow: @escaping () -> Void,
+        onOpenWindow: @escaping () -> Void
+    ) {
+        self.onToggleWindow = onToggleWindow
         menu = NSHostingMenu(
             rootView: StatusMenuView(viewModel: viewModel, onOpenWindow: onOpenWindow)
         )
@@ -43,7 +47,7 @@ final class StatusItemController: NSObject {
         if isMenuClick(NSApp.currentEvent) {
             showMenu()
         } else {
-            onOpenWindow()
+            onToggleWindow()
         }
     }
 

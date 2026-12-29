@@ -16,17 +16,18 @@ struct StatusMenuView: View {
             Text(String(localized: "menu.empty", defaultValue: "No Watchers"))
         }
 
-        ForEach(viewModel.rules) { rule in
-            Toggle(
-                String(
-                    localized: "menu.watcher",
-                    defaultValue: "\(rule.applicationName): “\(rule.trimmedKeyword)”"
-                ),
-                isOn: Binding(
-                    get: { rule.isEnabled },
-                    set: { viewModel.setEnabled($0, ruleID: rule.id) }
-                )
-            )
+        ForEach(viewModel.ruleGroups) { group in
+            Section(group.application.name) {
+                ForEach(group.rules) { rule in
+                    Toggle(
+                        rule.trimmedKeyword,
+                        isOn: Binding(
+                            get: { rule.isEnabled },
+                            set: { viewModel.setEnabled($0, ruleID: rule.id) }
+                        )
+                    )
+                }
+            }
         }
 
         Divider()

@@ -4,49 +4,34 @@ struct WatcherRowView: View {
 
     let rule: WatchRule
     let statusText: String
-    let lastPressText: String?
     let onSetEnabled: (Bool) -> Void
     let onEdit: () -> Void
     let onRemove: () -> Void
 
     var body: some View {
         HStack(spacing: 12) {
-            if let application = rule.application {
-                ApplicationIconView(application: application, size: 36)
-            }
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(rule.applicationName)
-                    .font(.headline)
-
-                Text(String(
-                    localized: "row.keyword",
-                    defaultValue: "Presses “\(rule.trimmedKeyword)”"
-                ))
-
-                Text(settingsText)
-                    .foregroundStyle(.secondary)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(rule.trimmedKeyword)
 
                 Text(statusText)
+                    .font(.caption)
                     .foregroundStyle(.secondary)
-
-                if let lastPressText {
-                    Text(lastPressText)
-                        .foregroundStyle(.secondary)
-                }
             }
+            .help(settingsText)
 
             Spacer()
 
-            Button(String(localized: "row.edit", defaultValue: "Edit…")) {
+            Button {
                 onEdit()
+            } label: {
+                Label(editTitle, systemImage: "pencil")
             }
+            .help(editTitle)
 
             Button(role: .destructive) {
                 onRemove()
             } label: {
                 Label(removeTitle, systemImage: "trash")
-                    .labelStyle(.iconOnly)
             }
             .help(removeTitle)
 
@@ -56,8 +41,14 @@ struct WatcherRowView: View {
             )
             .labelsHidden()
             .toggleStyle(.switch)
+            .controlSize(.mini)
         }
-        .padding(.vertical, 4)
+        .labelStyle(.iconOnly)
+        .buttonStyle(.borderless)
+    }
+
+    private var editTitle: String {
+        String(localized: "row.edit", defaultValue: "Edit…")
     }
 
     private var removeTitle: String {

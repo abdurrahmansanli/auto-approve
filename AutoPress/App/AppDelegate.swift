@@ -28,6 +28,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
         statusItemController = StatusItemController(
             viewModel: watcherListViewModel,
+            onToggleWindow: { [weak self] in
+                self?.watcherListWindowController.toggle()
+            },
             onOpenWindow: { [weak self] in
                 self?.showWatcherList()
             }

@@ -1,11 +1,11 @@
 import SwiftUI
 
-struct LoginItemSection: View {
+struct LoginItemView: View {
 
     @StateObject private var viewModel = LoginItemViewModel()
 
     var body: some View {
-        Section {
+        VStack(alignment: .leading, spacing: 8) {
             Toggle(
                 String(localized: "login.title", defaultValue: "Open when I log in"),
                 isOn: Binding(

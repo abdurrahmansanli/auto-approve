@@ -19,6 +19,10 @@ final class WatcherListViewModel: ObservableObject {
         bindPermission()
     }
 
+    var ruleGroups: [WatchRuleGroup] {
+        WatchRuleGroup.groups(from: rules)
+    }
+
     var isAnyWatcherEnabled: AnyPublisher<Bool, Never> {
         $rules
             .map { $0.contains(where: \.isEnabled) }
@@ -78,9 +82,11 @@ final class WatcherListViewModel: ObservableObject {
         ruleStore.saveRules(rules)
     }
 
+    /// Shows the last press unless there is a problem to report.
     func statusText(for rule: WatchRule) -> String {
         guard rule.isEnabled else {
-            return String(localized: "status.off", defaultValue: "Off")
+            return lastPressText(for: rule)
+                ?? String(localized: "status.off", defaultValue: "Off")
         }
 
         switch states[rule.id]?.lastEvent {
@@ -107,11 +113,12 @@ final class WatcherListViewModel: ObservableObject {
                 defaultValue: "Found “\(label)” but could not press it"
             )
         case .searching, .pressed, nil:
-            return String(localized: "status.watching", defaultValue: "Watching")
+            return lastPressText(for: rule)
+                ?? String(localized: "status.watching", defaultValue: "Watching")
         }
     }
 
-    func lastPressText(for rule: WatchRule) -> String? {
+    private func lastPressText(for rule: WatchRule) -> String? {
         guard let lastPress = states[rule.id]?.lastPress else {
             return nil
         }

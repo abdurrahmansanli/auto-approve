@@ -7,10 +7,9 @@ final class WatcherListWindowController: NSWindowController {
         let hostingController = NSHostingController(rootView: WatcherListView(viewModel: viewModel))
         let window = NSWindow(contentViewController: hostingController)
         window.title = "AutoPress"
-        window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
+        window.styleMask = [.titled, .closable, .miniaturizable]
         window.isReleasedWhenClosed = false
         window.collectionBehavior = .moveToActiveSpace
-        window.setContentSize(NSSize(width: 560, height: 520))
         window.center()
         super.init(window: window)
     }
@@ -18,6 +17,22 @@ final class WatcherListWindowController: NSWindowController {
     @available(*, unavailable)
     required init?(coder: NSCoder) {
         nil
+    }
+
+    /// Brings a covered window forward instead of hiding it. An open sheet keeps the window up.
+    func toggle() {
+        guard let window,
+              window.isVisible,
+              window.occlusionState.contains(.visible),
+              window.isOnActiveSpace,
+              window.attachedSheet == nil else {
+            present()
+            return
+        }
+
+        window.orderOut(nil)
+        // Gives the keyboard back to the app that was in use before.
+        NSApp.hide(nil)
     }
 
     /// macOS refuses plain `activate()` after a click on the menu bar icon, which leaves the window

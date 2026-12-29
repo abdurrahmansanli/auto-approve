@@ -8,22 +8,18 @@ struct WatcherListView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Form {
-                if !viewModel.hasPermission {
-                    permissionSection
-                }
-
-                watcherSection
-                LoginItemSection()
+            if !viewModel.hasPermission {
+                permissionBanner
+                Divider()
             }
-            .formStyle(.grouped)
 
-            Text(viewModel.creditText)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .padding(.bottom)
+            watcherList
+                .frame(maxHeight: .infinity)
+
+            Divider()
+            footer
         }
-        .frame(minWidth: 500, minHeight: 400)
+        .frame(width: 540, height: 640)
         .sheet(item: $editorViewModel) { editorViewModel in
             WatcherEditorView(viewModel: editorViewModel) { rule in
                 viewModel.save(rule)
@@ -58,45 +54,65 @@ struct WatcherListView: View {
         }
     }
 
-    private var permissionSection: some View {
-        Section {
+    private var permissionBanner: some View {
+        HStack(spacing: 12) {
             Text(String(
                 localized: "permission.message",
                 defaultValue: """
                 AutoPress needs Accessibility permission to see and press buttons in other apps.
                 """
             ))
+            .frame(maxWidth: .infinity, alignment: .leading)
 
             Button(String(localized: "permission.button", defaultValue: "Allow Accessibility…")) {
                 viewModel.requestPermission()
             }
         }
+        .padding(20)
     }
 
-    private var watcherSection: some View {
-        Section {
-            if viewModel.rules.isEmpty {
-                ContentUnavailableView(
-                    String(localized: "list.empty.title", defaultValue: "No Watchers Yet"),
-                    systemImage: "cursorarrow.rays",
-                    description: Text(String(
-                        localized: "list.empty.message",
-                        defaultValue: "Add one to press a button as soon as it appears in an app."
-                    ))
-                )
+    @ViewBuilder
+    private var watcherList: some View {
+        if viewModel.rules.isEmpty {
+            ContentUnavailableView(
+                String(localized: "list.empty.title", defaultValue: "No Watchers Yet"),
+                systemImage: "cursorarrow.rays",
+                description: Text(String(
+                    localized: "list.empty.message",
+                    defaultValue: "Add one to press a button as soon as it appears in an app."
+                ))
+            )
+        } else {
+            Form {
+                ForEach(viewModel.ruleGroups) { group in
+                    groupSection(group)
+                }
             }
+            .formStyle(.grouped)
+        }
+    }
 
-            ForEach(viewModel.rules) { rule in
+    private func groupSection(_ group: WatchRuleGroup) -> some View {
+        Section {
+            ForEach(group.rules) { rule in
                 WatcherRowView(
                     rule: rule,
                     statusText: viewModel.statusText(for: rule),
-                    lastPressText: viewModel.lastPressText(for: rule),
                     onSetEnabled: { viewModel.setEnabled($0, ruleID: rule.id) },
                     onEdit: { editorViewModel = WatcherEditorViewModel(editing: rule) },
                     onRemove: { ruleToRemove = rule }
                 )
             }
+        } header: {
+            HStack(spacing: 8) {
+                ApplicationIconView(application: group.application, size: 20)
+                Text(group.application.name)
+            }
+        }
+    }
 
+    private var footer: some View {
+        VStack(alignment: .leading, spacing: 16) {
             Button {
                 editorViewModel = WatcherEditorViewModel()
             } label: {
@@ -105,6 +121,14 @@ struct WatcherListView: View {
                     systemImage: "plus"
                 )
             }
+
+            LoginItemView()
+
+            Text(viewModel.creditText)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .frame(maxWidth: .infinity)
         }
+        .padding(20)
     }
 }
