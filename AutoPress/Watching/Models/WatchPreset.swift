@@ -15,6 +15,21 @@ struct WatchPreset {
             keyword: "Apply"
         ),
         WatchPreset(
+            id: "claude.alwaysAllow",
+            bundleIdentifier: "com.anthropic.claudefordesktop",
+            keyword: "Always allow"
+        ),
+        WatchPreset(
+            id: "claude.allow",
+            bundleIdentifier: "com.anthropic.claudefordesktop",
+            keyword: "Allow"
+        ),
+        WatchPreset(
+            id: "claude.tryAgain",
+            bundleIdentifier: "com.anthropic.claudefordesktop",
+            keyword: "Try again"
+        ),
+        WatchPreset(
             id: "chatgpt.allow",
             bundleIdentifier: "com.openai.codex",
             keyword: "Allow"

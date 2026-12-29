@@ -31,7 +31,7 @@ Each watcher looks for one button in one app. You can choose:
 
 If you have Claude or ChatGPT installed, AutoPress adds these watchers for you, already switched on:
 
-- **Claude:** "Apply"
+- **Claude:** "Apply", "Always allow", "Allow" and "Try again"
 - **ChatGPT:** "Allow" and "İzin ver", which is "Allow" in Turkish
 
 They start pressing as soon as you allow Accessibility. You can switch off or remove any of them.
@@ -42,7 +42,7 @@ AutoPress also opens when you log in. To stop that, switch off **Open when I log
 
 ## Before you allow Accessibility
 
-Buttons like "Allow" are often there so that you can check something first. With a watcher on, AutoPress presses them without asking you, so use it only where you're happy to say yes every time.
+Buttons like "Allow" are often there so that you can check something first. With a watcher on, AutoPress presses them without asking you, so use it only where you're happy to say yes every time. "Always allow" in Claude can also stop it asking again for the same thing, so switch that watcher off if you'd rather be asked each time.
 
 ## Privacy
 
