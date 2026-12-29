@@ -36,6 +36,8 @@ If you have Claude or ChatGPT installed, AutoPress adds these watchers for you, 
 
 They start pressing as soon as you allow Accessibility. You can switch off or remove any of them.
 
+The **History** tab lists the last 500 presses, with the button, the app and the time. You can clear it at any time.
+
 AutoPress also opens when you log in. To stop that, switch off **Open when I log in**.
 
 ## Before you allow Accessibility
@@ -44,7 +46,7 @@ Buttons like "Allow" are often there so that you can check something first. With
 
 ## Privacy
 
-AutoPress has no network code. It reads button names on your Mac to find the one you chose, and your watchers are saved only on your Mac.
+AutoPress has no network code. It reads button names on your Mac to find the one you chose, and your watchers and the history of what it pressed are saved only on your Mac.
 
 The entire app is open source, so anyone can review the code.
 

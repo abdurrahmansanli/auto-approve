@@ -7,6 +7,8 @@ final class WatcherListViewModel: ObservableObject {
     @Published private(set) var hasPermission: Bool
     @Published private var states: [WatchRule.ID: WatcherState] = [:]
 
+    let history = PressHistoryViewModel()
+
     private let permission = AccessibilityPermission()
     private let ruleStore = WatchRuleStore()
     private var runningWatchers: [WatchRule.ID: RunningWatcher] = [:]
@@ -201,16 +203,27 @@ final class WatcherListViewModel: ObservableObject {
         runningWatcher.watcher.stop()
     }
 
+    private func addToHistory(_ press: PressRecord, application: WatchedApplication?) {
+        guard let application else {
+            return
+        }
+
+        history.add(PressHistoryEntry(
+            application: application,
+            label: press.label,
+            date: press.date
+        ))
+    }
+
     private func handle(_ event: WatchEvent, ruleID: WatchRule.ID) {
         guard let rule = rules.first(where: { $0.id == ruleID }) else {
             return
         }
 
         if case .pressed(let label) = event {
-            states[ruleID, default: WatcherState()].lastPress = PressRecord(
-                label: label,
-                date: Date()
-            )
+            let press = PressRecord(label: label, date: Date())
+            states[ruleID, default: WatcherState()].lastPress = press
+            addToHistory(press, application: rule.application)
 
             if rule.pressMode == .onceThenStop {
                 setEnabled(false, ruleID: ruleID)

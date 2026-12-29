@@ -48,6 +48,17 @@
 		D2A86C1F7E4B93055C1FB002 /* WatchRuleGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A86C1F7E4B93055C1FB001 /* WatchRuleGroup.swift */; };
 		D2A86C1F7E4B93055C1FB003 /* WatchRuleGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A86C1F7E4B93055C1FB001 /* WatchRuleGroup.swift */; };
 		D2A86C1F7E4B93055C1FB005 /* WatchRuleGroupTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2A86C1F7E4B93055C1FB004 /* WatchRuleGroupTests.swift */; };
+		E5B93D207C1A4F68D0B27A02 /* PressHistoryEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B93D207C1A4F68D0B27A01 /* PressHistoryEntry.swift */; };
+		E5B93D207C1A4F68D0B27A03 /* PressHistoryEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B93D207C1A4F68D0B27A01 /* PressHistoryEntry.swift */; };
+		E5B93D207C1A4F68D0B27A05 /* PressHistoryDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B93D207C1A4F68D0B27A04 /* PressHistoryDay.swift */; };
+		E5B93D207C1A4F68D0B27A06 /* PressHistoryDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B93D207C1A4F68D0B27A04 /* PressHistoryDay.swift */; };
+		E5B93D207C1A4F68D0B27A08 /* PressHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B93D207C1A4F68D0B27A07 /* PressHistoryStore.swift */; };
+		E5B93D207C1A4F68D0B27A09 /* PressHistoryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B93D207C1A4F68D0B27A07 /* PressHistoryStore.swift */; };
+		E5B93D207C1A4F68D0B27A0B /* PressHistoryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B93D207C1A4F68D0B27A0A /* PressHistoryViewModel.swift */; };
+		E5B93D207C1A4F68D0B27A0D /* PressHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B93D207C1A4F68D0B27A0C /* PressHistoryView.swift */; };
+		E5B93D207C1A4F68D0B27A0F /* ClearHistoryButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B93D207C1A4F68D0B27A0E /* ClearHistoryButton.swift */; };
+		E5B93D207C1A4F68D0B27A11 /* WindowTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B93D207C1A4F68D0B27A10 /* WindowTab.swift */; };
+		E5B93D207C1A4F68D0B27A13 /* PressHistoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B93D207C1A4F68D0B27A12 /* PressHistoryTests.swift */; };
 		801371ED6151BB4C4D9160C1 /* KeywordMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = D70027988B6BB3132C573A1A /* KeywordMatcher.swift */; };
 		A9CC433C01BE447C862F834F /* KeywordMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = D70027988B6BB3132C573A1A /* KeywordMatcher.swift */; };
 		FB034B582ADF48984D38562C /* ButtonScan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C3DAC2F7323839F8B21EA63 /* ButtonScan.swift */; };
@@ -116,6 +127,14 @@
 		3F183B7940C985BBAFD757C6 /* WatcherRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatcherRowView.swift; sourceTree = "<group>"; };
 		D2A86C1F7E4B93055C1FB001 /* WatchRuleGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRuleGroup.swift; sourceTree = "<group>"; };
 		D2A86C1F7E4B93055C1FB004 /* WatchRuleGroupTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRuleGroupTests.swift; sourceTree = "<group>"; };
+		E5B93D207C1A4F68D0B27A01 /* PressHistoryEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressHistoryEntry.swift; sourceTree = "<group>"; };
+		E5B93D207C1A4F68D0B27A04 /* PressHistoryDay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressHistoryDay.swift; sourceTree = "<group>"; };
+		E5B93D207C1A4F68D0B27A07 /* PressHistoryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressHistoryStore.swift; sourceTree = "<group>"; };
+		E5B93D207C1A4F68D0B27A0A /* PressHistoryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressHistoryViewModel.swift; sourceTree = "<group>"; };
+		E5B93D207C1A4F68D0B27A0C /* PressHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressHistoryView.swift; sourceTree = "<group>"; };
+		E5B93D207C1A4F68D0B27A0E /* ClearHistoryButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClearHistoryButton.swift; sourceTree = "<group>"; };
+		E5B93D207C1A4F68D0B27A10 /* WindowTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowTab.swift; sourceTree = "<group>"; };
+		E5B93D207C1A4F68D0B27A12 /* PressHistoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PressHistoryTests.swift; sourceTree = "<group>"; };
 		D70027988B6BB3132C573A1A /* KeywordMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeywordMatcher.swift; sourceTree = "<group>"; };
 		2C3DAC2F7323839F8B21EA63 /* ButtonScan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonScan.swift; sourceTree = "<group>"; };
 		92698CD69150244F9187960A /* FoundButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FoundButton.swift; sourceTree = "<group>"; };
@@ -201,6 +220,7 @@
 				A17C3E5D90B24F6881D2C401 /* ChromiumDetector.swift */,
 				ACA21ED8FFE4146E1421BEBF /* LoginItemManager.swift */,
 				C877166618B9EBAA3D9BF55A /* WatchRuleStore.swift */,
+				E5B93D207C1A4F68D0B27A07 /* PressHistoryStore.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -241,8 +261,29 @@
 				AB97241B34699B305E0C2DE2 /* RunningWatcher.swift */,
 				CBF3BE971FA13A063CF9F470 /* WatcherState.swift */,
 				D2A86C1F7E4B93055C1FB001 /* WatchRuleGroup.swift */,
+				E5B93D207C1A4F68D0B27A10 /* WindowTab.swift */,
 			);
 			path = Models;
+			sourceTree = "<group>";
+		};
+		E5B93D207C1A4F68D0B27A14 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				E5B93D207C1A4F68D0B27A01 /* PressHistoryEntry.swift */,
+				E5B93D207C1A4F68D0B27A04 /* PressHistoryDay.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		E5B93D207C1A4F68D0B27A15 /* PressHistory */ = {
+			isa = PBXGroup;
+			children = (
+				E5B93D207C1A4F68D0B27A14 /* Models */,
+				E5B93D207C1A4F68D0B27A0A /* PressHistoryViewModel.swift */,
+				E5B93D207C1A4F68D0B27A0C /* PressHistoryView.swift */,
+				E5B93D207C1A4F68D0B27A0E /* ClearHistoryButton.swift */,
+			);
+			path = PressHistory;
 			sourceTree = "<group>";
 		};
 		8E2F380770233194700A3E9D /* WatcherList */ = {
@@ -294,6 +335,7 @@
 				A6F06F46F85789A442445D16 /* Services */,
 				5DC59815F4B5DC1E60170482 /* Shared */,
 				9F1876CE304A0FD60AF3D076 /* WatcherEditor */,
+				E5B93D207C1A4F68D0B27A15 /* PressHistory */,
 				8E2F380770233194700A3E9D /* WatcherList */,
 				3102A96D7B45CC3C00E3EBC7 /* Watching */,
 			);
@@ -305,6 +347,7 @@
 			children = (
 				C5B474C5DCD7543BB4EDE2B0 /* KeywordMatcherTests.swift */,
 				D2A86C1F7E4B93055C1FB004 /* WatchRuleGroupTests.swift */,
+				E5B93D207C1A4F68D0B27A12 /* PressHistoryTests.swift */,
 				A17C3E5D90B24F6881D2C503 /* PresetInstallerTests.swift */,
 				F00298E6C954F5FA290740DC /* PressDeciderTests.swift */,
 				A17C3E5D90B24F6881D2C404 /* ChromiumDetectorTests.swift */,
@@ -462,6 +505,13 @@
 				B0EEABCFE849DB2FC4AE434D /* WatcherListWindowController.swift in Sources */,
 				9142A11785FA5B4C6B997D75 /* WatcherRowView.swift in Sources */,
 				D2A86C1F7E4B93055C1FB002 /* WatchRuleGroup.swift in Sources */,
+				E5B93D207C1A4F68D0B27A02 /* PressHistoryEntry.swift in Sources */,
+				E5B93D207C1A4F68D0B27A05 /* PressHistoryDay.swift in Sources */,
+				E5B93D207C1A4F68D0B27A08 /* PressHistoryStore.swift in Sources */,
+				E5B93D207C1A4F68D0B27A0B /* PressHistoryViewModel.swift in Sources */,
+				E5B93D207C1A4F68D0B27A0D /* PressHistoryView.swift in Sources */,
+				E5B93D207C1A4F68D0B27A0F /* ClearHistoryButton.swift in Sources */,
+				E5B93D207C1A4F68D0B27A11 /* WindowTab.swift in Sources */,
 				801371ED6151BB4C4D9160C1 /* KeywordMatcher.swift in Sources */,
 				FB034B582ADF48984D38562C /* ButtonScan.swift in Sources */,
 				FA77E12F98A403EA41C29A61 /* FoundButton.swift in Sources */,
@@ -505,6 +555,10 @@
 				1D0445F27FC5496166DC0B86 /* KeywordMatcherTests.swift in Sources */,
 				D2A86C1F7E4B93055C1FB003 /* WatchRuleGroup.swift in Sources */,
 				D2A86C1F7E4B93055C1FB005 /* WatchRuleGroupTests.swift in Sources */,
+				E5B93D207C1A4F68D0B27A03 /* PressHistoryEntry.swift in Sources */,
+				E5B93D207C1A4F68D0B27A06 /* PressHistoryDay.swift in Sources */,
+				E5B93D207C1A4F68D0B27A09 /* PressHistoryStore.swift in Sources */,
+				E5B93D207C1A4F68D0B27A13 /* PressHistoryTests.swift in Sources */,
 				D0DD8F2EA115FE2BC56A6474 /* PressDeciderTests.swift in Sources */,
 				7DE792C1FBB9D05F513CB54E /* WatchRuleStoreTests.swift in Sources */,
 			);
@@ -519,7 +573,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEVELOPMENT_TEAM = H5L839368Y;
 				ENABLE_TESTABILITY = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;
@@ -540,7 +594,7 @@
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 11;
+				CURRENT_PROJECT_VERSION = 12;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				DEVELOPMENT_TEAM = H5L839368Y;
 				ENABLE_USER_SCRIPT_SANDBOXING = YES;

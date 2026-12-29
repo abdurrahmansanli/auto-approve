@@ -3,6 +3,7 @@ import SwiftUI
 struct WatcherListView: View {
 
     @ObservedObject var viewModel: WatcherListViewModel
+    @State private var tab = WindowTab.watchers
     @State private var editorViewModel: WatcherEditorViewModel?
     @State private var ruleToRemove: WatchRule?
 
@@ -13,7 +14,9 @@ struct WatcherListView: View {
                 Divider()
             }
 
-            watcherList
+            tabPicker
+
+            tabContent
                 .frame(maxHeight: .infinity)
 
             Divider()
@@ -71,6 +74,29 @@ struct WatcherListView: View {
         .padding(20)
     }
 
+    private var tabPicker: some View {
+        Picker(String(localized: "tab.title", defaultValue: "Show"), selection: $tab) {
+            ForEach(WindowTab.allCases, id: \.self) { tab in
+                Text(tab.title)
+                    .tag(tab)
+            }
+        }
+        .pickerStyle(.segmented)
+        .labelsHidden()
+        .fixedSize()
+        .padding(.vertical, 12)
+    }
+
+    @ViewBuilder
+    private var tabContent: some View {
+        switch tab {
+        case .watchers:
+            watcherList
+        case .history:
+            PressHistoryView(viewModel: viewModel.history)
+        }
+    }
+
     @ViewBuilder
     private var watcherList: some View {
         if viewModel.rules.isEmpty {
@@ -113,15 +139,7 @@ struct WatcherListView: View {
 
     private var footer: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Button {
-                editorViewModel = WatcherEditorViewModel()
-            } label: {
-                Label(
-                    String(localized: "list.add", defaultValue: "Add Watcher…"),
-                    systemImage: "plus"
-                )
-            }
-
+            tabButton
             LoginItemView()
 
             Text(viewModel.creditText)
@@ -130,5 +148,22 @@ struct WatcherListView: View {
                 .frame(maxWidth: .infinity)
         }
         .padding(20)
+    }
+
+    @ViewBuilder
+    private var tabButton: some View {
+        switch tab {
+        case .watchers:
+            Button {
+                editorViewModel = WatcherEditorViewModel()
+            } label: {
+                Label(
+                    String(localized: "list.add", defaultValue: "Add Watcher…"),
+                    systemImage: "plus"
+                )
+            }
+        case .history:
+            ClearHistoryButton(viewModel: viewModel.history)
+        }
     }
 }
