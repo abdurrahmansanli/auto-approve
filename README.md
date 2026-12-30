@@ -4,6 +4,8 @@
 
 Auto Approve is a Mac menu bar app that clicks the "Approve" button for you on your Claude and ChatGPT apps.
 
+[<img src="docs/demo.gif" width="440" alt="Auto Approve's watchers, options and history, then ChatGPT deleting a screenshot without waiting for a click on Allow">](docs/demo.mp4)
+
 ## Download
 
 Just [download](https://github.com/abdurrahmansanli/auto-approve/releases) the latest .dmg file on your Mac and run it.
