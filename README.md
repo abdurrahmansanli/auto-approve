@@ -6,7 +6,7 @@ Auto Approve is a Mac menu bar app that clicks the "Approve" button for you on y
 
 ## Download
 
-Just download the latest .dmg file on your Mac and run it. https://github.com/abdurrahmansanli/auto-approve/releases
+Just [download](https://github.com/abdurrahmansanli/auto-approve/releases) the latest .dmg file on your Mac and run it.
 
 ## How it works
 
