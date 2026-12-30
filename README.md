@@ -2,11 +2,7 @@
 
 Auto Approve is a Mac menu bar app that clicks the "Approve" button for you on your Claude and ChatGPT apps.
 
-
-
 https://github.com/user-attachments/assets/132d5a92-0295-4381-b75c-a8968199e2dd
-
-
 
 ## Download
 
